@@ -147,7 +147,7 @@ h1{font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:
 .dep .play .tri::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .dep .play .nome{position:absolute;left:14px;bottom:12px;z-index:2;text-align:left;font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1}
 .dep .play .nome small{display:block;font-family:var(--corpo);font-weight:500;text-transform:none;font-size:12.5px;color:var(--lilas);margin-top:3px}
-.dep iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#000}
+.dep video{width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#000;object-fit:contain}
 .dep blockquote{margin:0;color:var(--texto);font-size:15px;line-height:1.45;border-left:3px solid var(--roxo);padding-left:12px}
 .dep blockquote b{color:#fff;font-weight:600}
 .deps-nota{font-size:13px;color:var(--apagado);margin:4px 0 0}
@@ -332,13 +332,13 @@ footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px c
     <div class="rotulo surge">Quem passou pelo Laboratório</div>
     <h2 class="surge">Eles também <mark>travavam</mark></h2>
     <ul class="deps" style="list-style:none">
-      <li class="dep surge"><button class="play" type="button" data-yt="CR2Qu9_fZNk" aria-label="Assistir ao depoimento de Gabriel Lima"><img src="img/dep-gabriel.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Gabriel Lima<small>19 anos</small></span></button><blockquote>"Com 13, 14 anos, minha mão suava e minha voz não saía só de ter que apresentar um trabalho." Hoje ele é <b>o treinador mais novo de uma equipe de vendas da região dele.</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-yt="mk-X4KZloDw" aria-label="Assistir ao depoimento de Enzo"><img src="img/dep-enzo.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Enzo<small>turma do LAB</small></span></button><blockquote>"Eu não era ouvido. Era o cara excluído no grupo de amigos." Hoje tem <b>uma rede de contatos, amigos pelo mundo, e trabalhou com vendas.</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-yt="r9D-dZvgaVE" aria-label="Assistir ao depoimento de Jai"><img src="img/dep-jai.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Jai<small>turma do LAB</small></span></button><blockquote>"O comportamento que eu adotava era extremamente voltado para a timidez." Hoje: <b>"me sinto completamente diferente".</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-yt="Z7XEStd0gYs" aria-label="Assistir ao depoimento de Ricardo"><img src="img/dep-ricardo.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Ricardo<small>20 anos</small></span></button><blockquote>"Emagreci 30 kg, mas a minha capacidade de conversar e socializar não mudou." No LAB: <b>"você sente que realmente está aprendendo algo".</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-yt="HJfXz5oTFnw" aria-label="Assistir ao depoimento de Yuri"><img src="img/dep-yuri.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Yuri<small>turma do LAB</small></span></button><blockquote>"Sabe quando você vai no ambiente e ninguém te enxerga?" <b>"Me ajudou muito na minha comunicação interna e na minha autoimagem."</b></blockquote></li>
+      <li class="dep surge"><button class="play" type="button" data-k="gabriel" aria-label="Assistir ao depoimento de Gabriel Lima"><img src="../assets/depoimentos/gabriel.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Gabriel Lima<small>19 anos</small></span></button><blockquote>"Com 13, 14 anos, minha mão suava e minha voz não saía só de ter que apresentar um trabalho." Hoje ele é <b>o treinador mais novo de uma equipe de vendas da região dele.</b></blockquote></li>
+      <li class="dep surge"><button class="play" type="button" data-k="enzo" aria-label="Assistir ao depoimento de Enzo"><img src="../assets/depoimentos/enzo.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Enzo<small>turma do LAB</small></span></button><blockquote>"Eu não era ouvido. Era o cara excluído no grupo de amigos." Hoje tem <b>uma rede de contatos, amigos pelo mundo, e trabalhou com vendas.</b></blockquote></li>
+      <li class="dep surge"><button class="play" type="button" data-k="jai" aria-label="Assistir ao depoimento de Jai"><img src="../assets/depoimentos/jai.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Jai<small>turma do LAB</small></span></button><blockquote>"O comportamento que eu adotava era extremamente voltado para a timidez." Hoje: <b>"me sinto completamente diferente".</b></blockquote></li>
+      <li class="dep surge"><button class="play" type="button" data-k="ricardo" aria-label="Assistir ao depoimento de Ricardo"><img src="../assets/depoimentos/ricardo.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Ricardo<small>20 anos</small></span></button><blockquote>"Emagreci 30 kg, mas a minha capacidade de conversar e socializar não mudou." No LAB: <b>"você sente que realmente está aprendendo algo".</b></blockquote></li>
+      <li class="dep surge"><button class="play" type="button" data-k="yuri" aria-label="Assistir ao depoimento de Yuri"><img src="../assets/depoimentos/yuri.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Yuri<small>turma do LAB</small></span></button><blockquote>"Sabe quando você vai no ambiente e ninguém te enxerga?" <b>"Me ajudou muito na minha comunicação interna e na minha autoimagem."</b></blockquote></li>
     </ul>
-    <p class="deps-nota">Depoimentos gravados pelos próprios alunos do Laboratório Social. Toque para assistir.</p>
+    <p class="deps-nota">Depoimentos gravados pelos próprios alunos do Laboratório Social. Toque no vídeo para assistir.</p>
   </section>
 
   <div class="faixa">
@@ -411,14 +411,6 @@ footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px c
   }
 
 
-  // depoimentos: o vídeo do YouTube só carrega quando a pessoa toca
-  document.querySelectorAll('.dep .play').forEach((b) => b.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
-    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
-    b.replaceWith(f);
-  }));
-
   const etapas = [...document.querySelectorAll('.etapa')];
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   if (!('IntersectionObserver' in window)) { etapas.forEach((e) => e.classList.add('on')); return; }
@@ -461,5 +453,6 @@ footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px c
   new IntersectionObserver(([e]) => { fim = e.isIntersecting; atualiza(); }).observe(document.querySelector('.fim'));
 })();
 </script>
+<script src="../assets/depoimentos.js"></script>
 </body>
 </html>
