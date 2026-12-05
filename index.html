@@ -38,7 +38,7 @@
 <script>
   const q = JC.origem ? '?s=' + JC.origem : '';
   document.getElementById('base').href = 'base/' + q;
-  document.getElementById('vat').href = JC.VAT_CHECKOUT + (JC.VAT_CHECKOUT.includes('?') ? '&' : '?') + JC.utm('botao-vat');
+  document.getElementById('vat').href = 'vat/' + q;
   document.getElementById('lab').href = JC.LAB_PAGINA ? JC.LAB_PAGINA + q : JC.zap('Oi, Julio! Quero saber do LAB e da mentoria.');
   const img = new Image();
   img.onload = () => { const f = document.getElementById('foto'); f.style.backgroundImage = 'url(assets/foto.jpg)'; f.innerHTML = ''; };
