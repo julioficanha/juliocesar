@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASE: o curso grátis para parar de travar nas conversas · Julio César</title>
+<meta name="description" content="3 aulas curtas e grátis com o mínimo que você precisa saber para parar de travar nas conversas do dia a dia.">
+<meta property="og:title" content="BASE: o curso grátis para parar de travar nas conversas">
+<meta property="og:description" content="3 aulas curtas, grátis, com um exercício para fazer no mesmo dia.">
+<link rel="icon" href="../assets/logo-ls.png">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script src="../assets/config.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="topo"><img src="../assets/logo-ls.svg" alt="Laboratório Social"><span>Julio César<br><span class="selo">[ BASE ]<i></i></span></span></div>
+
+  <h1>Você sabe o que quer dizer.<br><mark>Na hora, trava.</mark></h1>
+  <p class="sub">A BASE é o mínimo que você precisa saber para parar de travar nas conversas do dia a dia. São 3 aulas curtas e grátis, cada uma com um exercício para fazer no mesmo dia.</p>
+  <a class="bt" href="#cadastro">Quero a BASE grátis</a>
+
+  <h2>O que você aprende</h2>
+  <div class="cartoes">
+    <div class="cartao"><span class="n">Aula 1 · 10 min</span><b>Onde você trava</b><p>Descubra em quais situações você trava (e em quais não), o que o corpo e a cabeça fazem nessa hora e a primeira coisa a fazer nos 10 segundos seguintes.</p></div>
+    <div class="cartao"><span class="n">Aula 2 · 12 min</span><b>O medo do julgamento</b><p>Por que parece que todo mundo está reparando em você, como separar o que você imagina do que aconteceu e 3 passos para usar quando o medo aparece.</p></div>
+    <div class="cartao"><span class="n">Aula 3 · 13 min</span><b>Depois do "tudo bem?"</b><p>Como abrir uma conversa, fazer ela andar com perguntas de continuação e sair dela sem ficar estranho.</p></div>
+  </div>
+
+  <h2>Quem dá as aulas</h2>
+  <div class="cartao"><p><b>Julio César</b>Acadêmico de psicologia e criador do Laboratório Social, um grupo de treino de conversa ao vivo. Mais de 300 alunos já passaram pelo Laboratório.</p></div>
+
+  <form class="cad" id="cadastro" novalidate>
+    <h2 style="margin-top:0">Receba a BASE grátis</h2>
+    <label for="nome">Seu nome</label>
+    <input type="text" id="nome" name="nome" autocomplete="given-name" required>
+    <label for="whats">WhatsApp com DDD</label>
+    <input type="tel" id="whats" name="whatsapp" autocomplete="tel" placeholder="(46) 99999-9999" required>
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" autocomplete="email" required>
+    <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="ok" name="consentimento" required><span>Aceito receber as aulas e mensagens do Julio no WhatsApp e no e-mail. Posso pedir para sair quando quiser.</span></label>
+    <button class="bt" type="submit" id="enviar">Quero a BASE grátis</button>
+    <p class="erro" id="erro" role="alert"></p>
+    <p class="mini">A aula 1 aparece logo depois do cadastro. Seus dados ficam só com o Julio.</p>
+  </form>
+
+  <h2>Perguntas</h2>
+  <div class="faq">
+    <details><summary>É grátis mesmo?</summary><p>É. São 3 aulas, cerca de 35 minutos no total. Você não paga nada e não precisa de cartão.</p></details>
+    <details><summary>Como eu recebo as aulas?</summary><p>A aula 1 aparece na tela logo depois do cadastro. O acesso às 3 aulas na área de membros chega no seu e-mail em até 24 horas (olhe também o spam).</p></details>
+    <details><summary>Sou muito tímido. Serve para mim?</summary><p>Serve. A primeira aula começa justamente por mapear onde você trava, e cada exercício cabe em poucos minutos do seu dia.</p></details>
+    <details><summary>Vou receber muita mensagem?</summary><p>Nos primeiros dias, uma mensagem por aula. Depois, no máximo uma por semana. Para sair, é só responder "sair".</p></details>
+  </div>
+
+  <footer>Julio César · Inteligência Social<br>Este curso é educativo e não substitui acompanhamento psicológico.</footer>
+</main>
+<script>
+(function () {
+  const f = document.getElementById('cadastro'), erro = document.getElementById('erro'), bt = document.getElementById('enviar');
+  const digitos = (s) => s.replace(/\D/g, '');
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    erro.textContent = '';
+    const nome = f.nome.value.trim(), email = f.email.value.trim();
+    let w = digitos(f.whatsapp.value);
+    if (w.length === 10 || w.length === 11) w = '55' + w;
+    if (nome.length < 2) return (erro.textContent = 'Escreva o seu nome.');
+    if (w.length < 12 || w.length > 13) return (erro.textContent = 'Confira o WhatsApp: DDD e número, por exemplo (46) 99999-9999.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return (erro.textContent = 'Confira o e-mail.');
+    if (!f.consentimento.checked) return (erro.textContent = 'Marque a caixa de consentimento para receber as aulas.');
+    if (f.site.value) return; // robô
+    if (!JC.PLANILHA_URL) return (erro.textContent = 'O cadastro ainda está sendo configurado. Volte em breve.');
+    bt.disabled = true; bt.textContent = 'Enviando...';
+    const p = new URLSearchParams(location.search);
+    const dados = new URLSearchParams({ nome, whatsapp: w, email, origem: JC.origemNome || 'Direto',
+      utm: ['utm_source','utm_medium','utm_campaign','utm_content'].map(k => p.get(k) ? k + '=' + p.get(k) : '').filter(Boolean).join('&'),
+      consentimento: 'sim', pagina: 'base' });
+    try {
+      await fetch(JC.PLANILHA_URL, { method: 'POST', mode: 'no-cors', body: dados });
+      location.href = 'obrigado.html?n=' + encodeURIComponent(nome.split(' ')[0]);
+    } catch (e) {
+      bt.disabled = false; bt.textContent = 'Quero a BASE grátis';
+      erro.textContent = 'Não consegui enviar agora. Confira a internet e tente de novo.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

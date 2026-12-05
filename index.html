@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julio César | Inteligência Social</title>
+<meta name="description" content="Pare de travar nas conversas do dia a dia e comece a ser ouvido.">
+<link rel="icon" href="assets/logo-ls.png">
+<link rel="stylesheet" href="assets/estilo.css">
+<script src="assets/config.js"></script>
+<style>
+  .foto{width:108px;height:108px;border-radius:50%;margin:0 auto 14px;border:3px solid #fff;background:#2a1240 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+  .foto img{width:58%}
+  .nome{font-size:22px;margin:0 0 4px;font-weight:800;text-align:center}
+  .linha{margin:0;color:#d9c8ea;font-size:14px;text-align:center}
+  .promessa{margin:14px 0 26px;font-size:17px;line-height:1.35;font-weight:700;text-align:center}
+  a.link{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.85);border-radius:14px;padding:15px 16px;margin:0 0 14px;text-align:center}
+  a.link:hover{background:var(--roxo)}
+  a.link b{display:block;font-size:17px}
+  a.link span{display:block;font-size:13.5px;color:var(--claro);margin-top:3px}
+  a.link.principal{background:var(--roxo);border-color:var(--roxo);box-shadow:0 6px 24px rgba(105,36,154,.55)}
+</style>
+</head>
+<body>
+<main class="wrap estreito" style="padding-top:44px">
+  <!-- Para pôr a sua foto: salve assets/foto.jpg; ela substitui o logo sozinha. -->
+  <div class="foto" id="foto"><img src="assets/logo-ls.svg" alt=""></div>
+  <p class="nome">Julio César</p>
+  <p class="linha">Inteligência social · Acadêmico de psicologia</p>
+  <p class="promessa">Pare de travar nas conversas do dia a dia e comece a ser ouvido.</p>
+
+  <a class="link principal" id="base" href="base/"><b>Quero a BASE (grátis)</b><span>O mínimo que você deve saber, em 3 aulas curtas</span></a>
+  <a class="link" id="vat" href="#"><b>VAT: Vencendo a Timidez</b><span>Curso gravado · garantia de 7 dias</span></a>
+  <a class="link" id="lab" href="#"><b>LAB: Laboratório Social</b><span>Treino de conversa ao vivo e em grupo · e a mentoria 1 a 1</span></a>
+
+  <footer><span class="selo">[ LAB ]<i></i></span></footer>
+</main>
+<script>
+  const q = JC.origem ? '?s=' + JC.origem : '';
+  document.getElementById('base').href = 'base/' + q;
+  document.getElementById('vat').href = JC.VAT_CHECKOUT + (JC.VAT_CHECKOUT.includes('?') ? '&' : '?') + JC.utm('botao-vat');
+  document.getElementById('lab').href = JC.LAB_PAGINA ? JC.LAB_PAGINA + q : JC.zap('Oi, Julio! Quero saber do LAB e da mentoria.');
+  const img = new Image();
+  img.onload = () => { const f = document.getElementById('foto'); f.style.backgroundImage = 'url(assets/foto.jpg)'; f.innerHTML = ''; };
+  img.src = 'assets/foto.jpg';
+</script>
+</body>
+</html>

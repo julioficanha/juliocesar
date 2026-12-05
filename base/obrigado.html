@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sua aula 1 da BASE · Julio César</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo-ls.png">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script src="../assets/config.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="topo"><img src="../assets/logo-ls.svg" alt="Laboratório Social"><span>Julio César<br><span class="selo">[ BASE ]<i></i></span></span></div>
+  <h1 id="titulo">Pronto! <mark>Aula 1</mark> aqui embaixo.</h1>
+  <p class="sub">Assista agora: são 10 minutos. No fim tem o exercício do dia.</p>
+  <div id="aula"></div>
+
+  <h2>O que acontece agora</h2>
+  <div class="cartoes">
+    <div class="cartao"><span class="n">Em até 24 horas</span><b>Acesso às 3 aulas no seu e-mail</b><p>Você recebe o convite da área de membros com as 3 aulas da BASE. Se não aparecer, olhe o spam e a aba Promoções.</p></div>
+    <div class="cartao"><span class="n">Agora</span><b>Salve o meu WhatsApp</b><p>É por lá que eu te aviso de cada aula nova. O WhatsApp só entrega a mensagem para quem tem o contato salvo.</p></div>
+  </div>
+  <p style="margin-top:18px"><a class="bt sec" id="zap" href="#">Mandar um oi no WhatsApp</a></p>
+  <footer>Julio César · Inteligência Social</footer>
+</main>
+<script>
+  const n = new URLSearchParams(location.search).get('n');
+  if (n) document.getElementById('titulo').innerHTML = 'Pronto, ' + n.replace(/[<>&"]/g, '') + '! <mark>Aula 1</mark> aqui embaixo.';
+  const a = document.getElementById('aula');
+  if (JC.AULA1_YOUTUBE_ID) a.innerHTML = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(JC.AULA1_YOUTUBE_ID) + '?rel=0" title="Aula 1 da BASE" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  else a.innerHTML = '<div class="aviso">A aula 1 está sendo finalizada. Ela chega junto com o acesso, no seu e-mail.</div>';
+  document.getElementById('zap').href = JC.zap('Oi, Julio! Me cadastrei na BASE.');
+</script>
+</body>
+</html>
