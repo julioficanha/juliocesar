@@ -2,7 +2,7 @@
 window.JC = {
   WHATS: '5546988254900',
   // URL do Apps Script da planilha de leads (passo 2 do SITE-E-CAPTURA). Enquanto estiver vazia, o formulário só mostra um aviso.
-  PLANILHA_URL: '',
+  PLANILHA_URL: 'https://script.google.com/macros/s/AKfycbyhc3Ni2Xu5mnT48RHbEUk0t2gwQ78wsbU27l7A_UwI8aGMprfvEHLxcF76DW-_YeYm/exec',
   // ID do vídeo da aula 1 no YouTube (não listado). Ex.: para youtu.be/abc123XYZ, coloque 'abc123XYZ'.
   AULA1_YOUTUBE_ID: '',
   VAT_CHECKOUT: 'https://pay.kiwify.com.br/XkyEJIU',
