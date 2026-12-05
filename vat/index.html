@@ -106,23 +106,6 @@ h1 .luz{color:var(--azul);text-shadow:0 0 34px rgba(35,83,255,.6)}
 .prof b{display:block;font-size:20px;margin-bottom:4px}
 .prof p{margin:0;color:var(--texto);font-size:16px}
 
-/* ---------- depoimentos (vídeos no próprio site) ---------- */
-.deps-intro{color:var(--texto);margin:-10px 0 22px;max-width:620px}
-.deps{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:4px 22px 16px;margin:0 -22px;list-style:none;scrollbar-width:thin}
-.dep{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
-.dep .play{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid rgba(120,130,255,.3);background:#000;padding:0;cursor:pointer;color:#fff}
-.dep .play img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .4s ease,opacity .3s ease}
-.dep .play:hover img{transform:scale(1.03);opacity:1}
-.dep .play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,1,20,0) 55%,rgba(1,1,20,.88))}
-.dep .play .tri{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--azul);box-shadow:0 0 0 6px rgba(35,83,255,.3),0 0 34px rgba(35,83,255,.7);z-index:2;display:flex;align-items:center;justify-content:center}
-.dep .play .tri::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.dep .play .nome{position:absolute;left:14px;bottom:12px;z-index:2;text-align:left;font-family:var(--titulo);text-transform:uppercase;font-size:26px;line-height:1}
-.dep .play .nome small{display:block;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;color:var(--ciano);margin-top:5px}
-.dep video{width:100%;aspect-ratio:9/16;border:0;border-radius:var(--r);background:#000;object-fit:contain}
-.dep blockquote{margin:0;color:var(--texto);font-size:15px;line-height:1.45;border-left:3px solid var(--azul);padding-left:12px}
-.dep blockquote b{color:#fff;font-weight:600}
-.deps-nota{font-size:13px;color:var(--apagado);margin:4px 0 0}
-
 /* ---------- preço: sob o refletor ---------- */
 .oferta{position:relative;margin-top:96px;padding:40px 24px 30px;border-radius:28px;text-align:center;overflow:hidden;
   background:radial-gradient(120% 70% at 50% -10%,rgba(230,230,250,.22),rgba(32,227,255,.10) 38%,rgba(35,83,255,.12) 55%,rgba(3,3,61,.92) 78%),var(--marinho);
@@ -249,20 +232,6 @@ footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px c
     <div class="prof surge"><div class="ini" aria-hidden="true">JC</div><p><b>Julio César</b>Acadêmico de psicologia e criador do Laboratório Social, um grupo de treino de conversa ao vivo. Mais de 300 alunos já passaram pelo Laboratório.</p></div>
   </section>
 
-  <section class="faixa" id="depoimentos">
-    <div class="rotulo surge">Quem já travou</div>
-    <h2 class="surge">Eles também travavam</h2>
-    <p class="deps-intro surge">Alunos do Laboratório Social, o grupo de treino ao vivo do mesmo professor.</p>
-    <ul class="deps" style="list-style:none">
-      <li class="dep surge"><button class="play" type="button" data-k="gabriel" aria-label="Assistir ao depoimento de Gabriel Lima"><img src="../assets/depoimentos/gabriel.webp" alt="" width="360" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Gabriel Lima<small>19 anos</small></span></button><blockquote>"Com 13, 14 anos, minha mão suava e minha voz não saía só de ter que apresentar um trabalho." Hoje ele é <b>o treinador mais novo de uma equipe de vendas da região dele.</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-k="enzo" aria-label="Assistir ao depoimento de Enzo"><img src="../assets/depoimentos/enzo.webp" alt="" width="360" height="636" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Enzo<small>turma do LAB</small></span></button><blockquote>"Eu não era ouvido. Era o cara excluído no grupo de amigos." Hoje tem <b>uma rede de contatos, amigos pelo mundo, e trabalhou com vendas.</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-k="jai" aria-label="Assistir ao depoimento de Jai"><img src="../assets/depoimentos/jai.webp" alt="" width="1280" height="704" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Jai<small>turma do LAB</small></span></button><blockquote>"O comportamento que eu adotava era extremamente voltado para a timidez." Hoje: <b>"me sinto completamente diferente".</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-k="ricardo" aria-label="Assistir ao depoimento de Ricardo"><img src="../assets/depoimentos/ricardo.webp" alt="" width="352" height="640" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Ricardo<small>20 anos</small></span></button><blockquote>"Emagreci 30 kg, mas a minha capacidade de conversar e socializar não mudou." No Laboratório: <b>"você sente que realmente está aprendendo algo".</b></blockquote></li>
-      <li class="dep surge"><button class="play" type="button" data-k="yuri" aria-label="Assistir ao depoimento de Yuri"><img src="../assets/depoimentos/yuri.webp" alt="" width="1280" height="704" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="nome">Yuri<small>turma do LAB</small></span></button><blockquote>"Sabe quando você vai no ambiente e ninguém te enxerga?" <b>"Me ajudou muito na minha comunicação interna e na minha autoimagem."</b></blockquote></li>
-    </ul>
-    <p class="deps-nota">Depoimentos gravados pelos próprios alunos do Laboratório Social. Toque no vídeo para assistir.</p>
-  </section>
-
   <div class="faixa">
     <div class="oferta surge" id="preco">
       <img class="logo-p" src="img/logo-vat-branco.webp" alt="" width="900" height="342">
@@ -354,6 +323,5 @@ footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px c
   liga();
 })();
 </script>
-<script src="../assets/depoimentos.js"></script>
 </body>
 </html>
