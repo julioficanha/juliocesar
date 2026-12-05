@@ -2,99 +2,325 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VAT: Vencendo a Timidez · Julio César</title>
 <meta name="description" content="Curso gravado para quem sabe o que quer dizer e trava na hora. 55 aulas em 7 módulos, 6 desafios em conversas de verdade e garantia de 7 dias.">
+<meta name="theme-color" content="#03033d">
 <meta property="og:title" content="VAT: Vencendo a Timidez">
 <meta property="og:description" content="Para quem sabe o que quer dizer e trava na hora. 55 aulas, 6 desafios e garantia de 7 dias.">
-<link rel="icon" href="../assets/logo-ls.png">
-<link rel="stylesheet" href="../assets/estilo.css">
+<link rel="icon" href="img/logo-vat-azul.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <script src="../assets/config.js"></script>
 <style>
-.dores{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.dores li{background:rgba(255,255,255,.05);border-left:4px solid var(--roxo);border-radius:10px;padding:12px 14px;color:var(--claro)}
-.preco{background:rgba(9,9,12,.55);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:24px 22px;margin:30px 0;text-align:center}
-.preco .de{font-size:15px;color:var(--claro);margin:0}
-.preco .valor{font-family:"Noto Sans Condensed","Noto Sans",sans-serif;font-stretch:condensed;font-weight:900;font-size:46px;line-height:1.1;margin:6px 0 2px}
-.preco .parc{color:var(--claro);margin:0 0 18px}
-.garantia{display:flex;gap:14px;align-items:flex-start;background:rgba(105,36,154,.18);border:1px solid rgba(203,184,222,.35);border-radius:16px;padding:18px;margin-top:14px}
-.garantia .selo7{flex:none;width:62px;height:62px;border-radius:50%;border:2px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1}
-.garantia .selo7 small{font-size:10px;font-weight:700;letter-spacing:1px}
-.garantia p{margin:0;color:var(--claro);text-align:left}
-.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.passos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;color:var(--claro)}
-.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.ponte{text-align:center;color:var(--claro);margin-top:14px}
+:root{
+  --noite:#010114; --marinho:#03033d; --palco:#06067a; --azul:#2353ff; --azul2:#0066cc;
+  --luz:#e6e6fa; --ciano:#20e3ff; --texto:#c9cdf2; --apagado:#5d63a6;
+  --titulo:"Anton","Impact","Arial Narrow",sans-serif; --corpo:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{background:var(--noite);scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:var(--corpo);font-size:17px;line-height:1.55;overflow-x:hidden;
+  background:linear-gradient(180deg,var(--palco) 0,var(--marinho) 680px,var(--noite) 1500px,var(--noite) calc(100% - 900px),var(--marinho) 100%) var(--noite)}
+img{max-width:100%;height:auto;display:block}
+a{color:#fff}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px;border-radius:6px}
+
+/* textura de serigrafia do banner (estática) */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* refletor: anda com a rolagem (só transform) */
+.refletor{position:fixed;top:-26vmax;right:-30vmax;width:78vmax;height:56vmax;pointer-events:none;z-index:0;will-change:transform;
+  transform:translate3d(var(--rx,0),var(--ry,0),0) rotate(-24deg)}
+.refletor::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(230,230,250,.30) 0,rgba(230,230,250,.18) 45%,rgba(32,227,255,.16) 66%,rgba(35,83,255,.10) 80%,rgba(35,83,255,0) 100%)}
+
+main{position:relative;z-index:1}
+.faixa{max-width:760px;margin:0 auto;padding:0 22px}
+.rotulo{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--azul)}
+h2{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(34px,8vw,58px);line-height:1;margin:10px 0 26px}
+section.faixa{padding-top:84px}
+
+/* ---------- abertura ---------- */
+.abertura{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:34px 0 70px;overflow:hidden}
+.abertura .foto{position:absolute;left:-6%;bottom:0;width:min(78vw,560px);opacity:.55;z-index:-1;
+  -webkit-mask-image:radial-gradient(70% 70% at 45% 55%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 45% 55%,#000 40%,transparent 100%)}
+.quem{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.3em;color:var(--texto);text-transform:uppercase;margin-bottom:30px}
+.quem b{color:#fff}
+.logo{width:min(84vw,440px);filter:drop-shadow(0 0 28px rgba(35,83,255,.55))}
+.logo-sub{font-family:var(--mono);font-weight:700;letter-spacing:.62em;font-size:clamp(11px,2.9vw,15px);color:var(--azul);margin:14px 0 34px;white-space:nowrap}
+h1{text-wrap:balance;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(44px,12.4vw,92px);line-height:.94;margin:0 0 22px;letter-spacing:.005em}
+h1 .luz{color:var(--azul);text-shadow:0 0 34px rgba(35,83,255,.6)}
+.sub{color:var(--texto);font-size:18px;max-width:560px;margin:0 0 28px}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;text-decoration:none;color:#fff;
+  background:var(--azul);border-radius:999px;padding:19px 26px;font-weight:800;font-size:18px;letter-spacing:.01em;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 12px 40px -6px rgba(35,83,255,.8);transition:transform .15s ease,box-shadow .15s ease}
+.bt::after{content:"→";font-weight:500;transition:transform .15s ease}
+.bt:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 16px 50px -6px rgba(35,83,255,.95)}
+.bt:hover::after{transform:translateX(4px)}
+.mini{font-size:14px;color:var(--texto);margin:12px 0 0}
+.mini b{color:#fff}
+
+/* ---------- dores: o refletor acende cada uma ---------- */
+.dores{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.dores li{position:relative;padding:22px 22px 22px 64px;border-radius:var(--r);font-size:19px;line-height:1.4;font-weight:500;
+  background:rgba(255,255,255,.03);border:1px solid rgba(120,130,255,.14);color:var(--apagado);transition:color .5s ease,background-color .5s ease,border-color .5s ease,box-shadow .5s ease}
+.dores li::before{content:"";position:absolute;left:24px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--apagado);transition:background-color .5s ease,box-shadow .5s ease}
+.dores li.aceso{color:#fff;background:rgba(35,83,255,.14);border-color:rgba(32,227,255,.45);box-shadow:0 0 40px -10px rgba(32,227,255,.45)}
+.dores li.aceso::before{background:var(--ciano);box-shadow:0 0 16px var(--ciano)}
+.ponte{color:var(--texto);font-size:18px;margin:26px 0 0;padding-left:18px;border-left:3px solid var(--azul)}
+
+/* ---------- programa (módulos) ---------- */
+.modulos{list-style:none;padding:0;margin:0;border-top:1px solid rgba(120,130,255,.22)}
+.mod{display:grid;grid-template-columns:62px 1fr;gap:4px 16px;padding:24px 0;border-bottom:1px solid rgba(120,130,255,.22)}
+.mod .num{grid-row:span 3;font-family:var(--titulo);font-size:54px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--azul)}
+.mod .qtd{font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--azul)}
+.mod h3{margin:2px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.mod p{margin:0;color:var(--texto);font-size:16px}
+.mod.bonus .num{-webkit-text-stroke-color:var(--ciano)}
+.mod.bonus .qtd{color:var(--ciano)}
+
+/* a escada dos 6 desafios */
+.escada{grid-column:2;display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:5px;height:178px;margin-top:18px}
+.degrau{position:relative;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--azul),#1530a8);
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:7px;
+  font-family:var(--mono);font-weight:700;font-size:11px;color:#fff;transform-origin:bottom;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.degrau:nth-child(1){height:20%}.degrau:nth-child(2){height:34%}.degrau:nth-child(3){height:48%}
+.degrau:nth-child(4){height:62%}.degrau:nth-child(5){height:78%}.degrau:nth-child(6){height:96%;background:linear-gradient(180deg,var(--ciano),var(--azul))}
+.escada-leg{grid-column:2;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px;font-size:10.5px;line-height:1.25;color:var(--texto);text-align:center}
+.js .escada:not(.subiu) .degrau{transform:scaleY(.04)}
+.degrau:nth-child(2){transition-delay:.08s}.degrau:nth-child(3){transition-delay:.16s}.degrau:nth-child(4){transition-delay:.24s}.degrau:nth-child(5){transition-delay:.32s}.degrau:nth-child(6){transition-delay:.4s}
+
+/* ---------- como funciona ---------- */
+.passos{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:var(--r);background:rgba(255,255,255,.035);border:1px solid rgba(120,130,255,.16);color:var(--texto)}
+.passos li::before{content:counter(p);flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--azul);color:#fff;font-family:var(--titulo);font-size:20px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- professor ---------- */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:24px;border-radius:var(--r);background:linear-gradient(135deg,rgba(35,83,255,.16),rgba(255,255,255,.02));border:1px solid rgba(120,130,255,.2)}
+.prof .ini{width:68px;height:68px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center;font-family:var(--titulo);font-size:28px;box-shadow:0 0 30px rgba(35,83,255,.6)}
+.prof b{display:block;font-size:20px;margin-bottom:4px}
+.prof p{margin:0;color:var(--texto);font-size:16px}
+
+/* ---------- preço: sob o refletor ---------- */
+.oferta{position:relative;margin-top:96px;padding:40px 24px 30px;border-radius:28px;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% -10%,rgba(230,230,250,.22),rgba(32,227,255,.10) 38%,rgba(35,83,255,.12) 55%,rgba(3,3,61,.92) 78%),var(--marinho);
+  border:1px solid rgba(32,227,255,.35);box-shadow:0 30px 90px -30px rgba(35,83,255,.75)}
+.oferta .logo-p{width:150px;margin:0 auto 12px}
+.oferta .de{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--luz);margin:0}
+.oferta .valor{font-family:var(--titulo);font-size:clamp(76px,22vw,118px);line-height:1;margin:14px 0 4px;text-shadow:0 0 44px rgba(35,83,255,.8)}
+.oferta .valor small{font-size:.38em;vertical-align:.95em;margin-right:6px}
+.oferta .parc{color:var(--luz);margin:0 0 24px;font-size:17px}
+.oferta .bt{max-width:none;white-space:nowrap;font-size:17px;padding-left:18px;padding-right:18px}
+.garantia{display:flex;gap:16px;align-items:center;text-align:left;margin-top:22px;padding:18px;border-radius:var(--r);background:rgba(1,1,20,.55);border:1px solid rgba(255,255,255,.12)}
+.selo7{flex:none;width:74px;height:74px;border-radius:50%;border:2px dashed var(--ciano);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.selo7 b{font-family:var(--titulo);font-size:32px;font-weight:400}
+.selo7 small{font-family:var(--mono);font-size:9px;letter-spacing:.2em}
+.garantia p{margin:0;color:var(--texto);font-size:15.5px}
+.garantia p b{color:#fff}
+
+/* ---------- perguntas ---------- */
+.faq details{border-bottom:1px solid rgba(120,130,255,.22)}
+.faq details:first-child{border-top:1px solid rgba(120,130,255,.22)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 2px;font-weight:700;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--azul);color:var(--azul);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 2px 20px;color:var(--texto)}
+
+.fim{text-align:center;padding:84px 0 40px}
+.fim .bt{margin:0 auto}
+.fim .ponte2{color:var(--texto);margin:20px 0 0}
+footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px calc(110px + env(safe-area-inset-bottom))}
+
+/* entradas suaves */
+.js .surge{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .surge.visto{opacity:1;transform:none}
+
+/* barra fixa de compra no celular */
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 10px 10px 18px;border-radius:999px;background:rgba(3,3,61,.88);border:1px solid rgba(32,227,255,.35);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.5);
+  transform:translateY(160%);transition:transform .35s ease}
+.barra.mostra{transform:none}
+.barra span{font-size:14px;color:var(--texto);line-height:1.2}
+.barra span b{display:block;color:#fff;font-size:16px}
+.barra a{flex:none;text-decoration:none;color:#fff;background:var(--azul);border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  section.faixa{padding-top:110px}
+  .abertura .foto{width:560px;left:auto;right:-4%;opacity:.5}
+  .dores{grid-template-columns:1fr 1fr}
+  .mod{grid-template-columns:90px 1fr}
+  .mod .num{font-size:72px}
+  .escada{height:210px}.escada-leg{font-size:12px}
+  .barra{display:none}
+  footer{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .refletor{transform:rotate(-24deg)!important}
+  .js .surge,.js .escada:not(.subiu) .degrau{opacity:1;transform:none}
+  .dores li{transition:none}
+  .bt,.bt::after,.barra,.degrau{transition:none}
+}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="topo"><img src="../assets/logo-ls.svg" alt="Laboratório Social"><span>Julio César<br><span class="selo">[ VAT ]<i></i></span></span></div>
+<div class="refletor" aria-hidden="true"></div>
+<main>
+  <header class="abertura">
+    <img class="foto" src="img/palco.jpg" alt="" width="560" height="465">
+    <div class="faixa">
+      <div class="quem"><b>Julio César</b> · curso gravado</div>
+      <img class="logo" src="img/logo-vat-azul.webp" alt="VAT" width="900" height="342">
+      <div class="logo-sub">VENCENDO A TIMIDEZ</div>
+      <h1>Pare de travar nas conversas <span class="luz">do dia a dia</span></h1>
+      <p class="sub">O VAT (Vencendo a Timidez) é o meu curso gravado para quem sabe o que quer dizer e trava na hora. São 55 aulas em 7 módulos: você entende de onde vem a trava, aprende a lidar com ela e treina com 6 desafios em conversas de verdade.</p>
+      <a class="bt" href="#preco">Quero o VAT</a>
+      <p class="mini"><b>R$ 197</b> ou 12x de R$ 20,37 · garantia de 7 dias</p>
+    </div>
+  </header>
 
-  <h1>Pare de travar nas conversas <mark>do dia a dia</mark></h1>
-  <p class="sub">O VAT (Vencendo a Timidez) é o meu curso gravado para quem sabe o que quer dizer e trava na hora. São 55 aulas em 7 módulos: você entende de onde vem a trava, aprende a lidar com ela e treina com 6 desafios em conversas de verdade.</p>
-  <a class="bt comprar" href="#preco">Quero o VAT</a>
-  <p class="mini">R$ 197 ou 12x de R$ 20,37 · garantia de 7 dias</p>
+  <section class="faixa" id="dores">
+    <div class="rotulo surge">Antes da luz</div>
+    <h2 class="surge">Se isso acontece com você</h2>
+    <ul class="dores">
+      <li>Chega a sua vez de falar e dá branco, mesmo sabendo o assunto.</li>
+      <li>Depois do "tudo bem?", a conversa morre e você fica procurando o que perguntar.</li>
+      <li>Você ensaia a frase na cabeça e, quando vai falar, o assunto já mudou.</li>
+      <li>As pessoas acham que você é metido ou está chateado, quando na verdade você travou.</li>
+    </ul>
+    <p class="ponte surge">Uma das aulas do VAT se chama "Você foi ensinado a ser tímido". O que foi aprendido dá para treinar de outro jeito.</p>
+  </section>
 
-  <h2>Se isso acontece com você</h2>
-  <ul class="dores">
-    <li>Chega a sua vez de falar e dá branco, mesmo sabendo o assunto.</li>
-    <li>Depois do "tudo bem?", a conversa morre e você fica procurando o que perguntar.</li>
-    <li>Você ensaia a frase na cabeça e, quando vai falar, o assunto já mudou.</li>
-    <li>As pessoas acham que você é metido ou está chateado, quando na verdade você travou.</li>
-  </ul>
-  <p class="ponte">Uma das aulas do VAT se chama "Você foi ensinado a ser tímido". O que foi aprendido dá para treinar de outro jeito.</p>
+  <section class="faixa" id="dentro">
+    <div class="rotulo surge">O programa</div>
+    <h2 class="surge">O que tem dentro</h2>
+    <ol class="modulos">
+      <li class="mod surge"><span class="num">01</span><span class="qtd">7 aulas</span><h3>Boas-vindas</h3><p>Como o curso funciona, como tirar o máximo dele e o que acontece no seu cérebro quando você trava. Tem uma aula em que eu mostro o meu próprio nervosismo na prática.</p></li>
+      <li class="mod surge"><span class="num">02</span><span class="qtd">5 aulas</span><h3>Autoconhecimento</h3><p>Introvertido ou extrovertido, projeção, como ler os seus próprios padrões e por que a sua autoestima depende de como você percebe o seu valor.</p></li>
+      <li class="mod surge"><span class="num">03</span><span class="qtd">5 aulas</span><h3>Entendendo a timidez</h3><p>Os motivos por trás dela: inibição, autocrítica, pouco autoconhecimento e as crenças que você carrega sem perceber.</p></li>
+      <li class="mod surge"><span class="num">04</span><span class="qtd">5 aulas</span><h3>Como resolver a timidez</h3><p>O que fazer com cada motivo do módulo anterior: lidar com a inibição, com a autocrítica e com a falta de autoconhecimento.</p></li>
+      <li class="mod surge"><span class="num">05</span><span class="qtd">9 aulas</span><h3>Desafios sociais</h3><p>A escada da dessensibilização e 6 desafios em ordem de dificuldade, do "bom dia" para quem passa até puxar assunto com alguém sem falar de você.</p>
+        <div class="escada" aria-hidden="true"><span class="degrau">#1</span><span class="degrau">#2</span><span class="degrau">#3</span><span class="degrau">#4</span><span class="degrau">#5</span><span class="degrau">#6</span></div>
+        <div class="escada-leg" aria-hidden="true"><span>Bom dia</span><span>Zona de pressão</span><span>Humanizar</span><span>Criar contexto</span><span>Sem plano B</span><span>Puxar assunto</span></div>
+      </li>
+      <li class="mod surge"><span class="num">06</span><span class="qtd">8 aulas</span><h3>Lives gravadas</h3><p>4 lives e 4 encontros ao vivo com alunos, com dinâmica, conceitos de conversa e análise de comportamento. Ficam gravados para você assistir quando quiser.</p></li>
+      <li class="mod bonus surge"><span class="num">+</span><span class="qtd">Bônus · 16 aulas</span><h3>15 hábitos para perder a timidez</h3><p>Um hábito por aula, para encaixar no dia a dia depois dos desafios.</p></li>
+    </ol>
+  </section>
 
-  <h2>O que tem dentro</h2>
-  <div class="cartoes">
-    <div class="cartao"><span class="n">Módulo 1 · 7 aulas</span><b>Boas-vindas</b><p>Como o curso funciona, como tirar o máximo dele e o que acontece no seu cérebro quando você trava. Tem uma aula em que eu mostro o meu próprio nervosismo na prática.</p></div>
-    <div class="cartao"><span class="n">Módulo 2 · 5 aulas</span><b>Autoconhecimento</b><p>Introvertido ou extrovertido, projeção, como ler os seus próprios padrões e por que a sua autoestima depende de como você percebe o seu valor.</p></div>
-    <div class="cartao"><span class="n">Módulo 3 · 5 aulas</span><b>Entendendo a timidez</b><p>Os motivos por trás dela: inibição, autocrítica, pouco autoconhecimento e as crenças que você carrega sem perceber.</p></div>
-    <div class="cartao"><span class="n">Módulo 4 · 5 aulas</span><b>Como resolver a timidez</b><p>O que fazer com cada motivo do módulo anterior: lidar com a inibição, com a autocrítica e com a falta de autoconhecimento.</p></div>
-    <div class="cartao"><span class="n">Módulo 5 · 9 aulas</span><b>Desafios sociais</b><p>A escada da dessensibilização e 6 desafios em ordem de dificuldade, do "bom dia" para quem passa até puxar assunto com alguém sem falar de você.</p></div>
-    <div class="cartao"><span class="n">Módulo 6 · 8 aulas</span><b>Lives gravadas</b><p>4 lives e 4 encontros ao vivo com alunos, com dinâmica, conceitos de conversa e análise de comportamento. Ficam gravados para você assistir quando quiser.</p></div>
-    <div class="cartao"><span class="n">Bônus · 16 aulas</span><b>15 hábitos para perder a timidez</b><p>Um hábito por aula, para encaixar no dia a dia depois dos desafios.</p></div>
+  <section class="faixa" id="como">
+    <div class="rotulo surge">Simples assim</div>
+    <h2 class="surge">Como funciona</h2>
+    <ol class="passos">
+      <li class="surge">Você compra pela Kiwify, no cartão, no Pix ou no boleto.</li>
+      <li class="surge">O acesso chega no seu e-mail assim que o pagamento é confirmado.</li>
+      <li class="surge">Você assiste pelo celular ou pelo computador, no seu ritmo, e faz um desafio de cada vez.</li>
+    </ol>
+  </section>
+
+  <section class="faixa" id="professor">
+    <div class="rotulo surge">Quem ensina</div>
+    <h2 class="surge">Quem dá as aulas</h2>
+    <div class="prof surge"><div class="ini" aria-hidden="true">JC</div><p><b>Julio César</b>Acadêmico de psicologia e criador do Laboratório Social, um grupo de treino de conversa ao vivo. Mais de 300 alunos já passaram pelo Laboratório.</p></div>
+  </section>
+
+  <div class="faixa">
+    <div class="oferta surge" id="preco">
+      <img class="logo-p" src="img/logo-vat-branco.webp" alt="" width="900" height="342">
+      <p class="de">Vencendo a Timidez · 55 aulas</p>
+      <p class="valor"><small>R$</small>197</p>
+      <p class="parc">ou 12x de R$ 20,37 no cartão</p>
+      <a class="bt comprar" href="https://pay.kiwify.com.br/XkyEJIU">Quero o VAT por R$ 197</a>
+      <div class="garantia"><div class="selo7" aria-hidden="true"><b>7</b><small>DIAS</small></div><p><b>Garantia de 7 dias.</b> Assista à primeira semana. Se não servir para você, peça o dinheiro de volta pela Kiwify em até 7 dias. Não precisa explicar o motivo.</p></div>
+    </div>
   </div>
 
-  <h2>Como funciona</h2>
-  <ol class="passos">
-    <li>Você compra pela Kiwify, no cartão, no Pix ou no boleto.</li>
-    <li>O acesso chega no seu e-mail assim que o pagamento é confirmado.</li>
-    <li>Você assiste pelo celular ou pelo computador, no seu ritmo, e faz um desafio de cada vez.</li>
-  </ol>
+  <section class="faixa" id="perguntas">
+    <div class="rotulo surge">Dúvidas</div>
+    <h2 class="surge">Perguntas</h2>
+    <div class="faq">
+      <details><summary>Vou ter que aparecer ou falar com alguém no curso?</summary><p>Não. As aulas são gravadas e você assiste sozinho. Os desafios você faz no seu dia a dia, quando estiver pronto.</p></details>
+      <details><summary>Sou introvertido. Vou ter que virar outra pessoa?</summary><p>Não. Tem uma aula só sobre introversão e extroversão. A ideia é você conseguir falar quando quiser, do seu jeito.</p></details>
+      <details><summary>Quanto tempo preciso por dia?</summary><p>As aulas são separadas por tema, então dá para assistir uma por dia. Os desafios cabem em situações que você já vive: um bom dia, uma fila, uma conversa no trabalho.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Cartão em até 12x, Pix ou boleto, tudo pela Kiwify. No Pix o acesso sai na hora; no boleto, quando ele compensar.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria Kiwify, sem precisar explicar o motivo.</p></details>
+      <details><summary>Qual a diferença entre o VAT e o Laboratório Social?</summary><p>O VAT é gravado: você estuda sozinho, no seu ritmo. O Laboratório Social é um grupo com aula ao vivo toda semana, dinâmicas e desafios com outras pessoas.</p></details>
+      <details><summary>Isso é terapia?</summary><p>Não. O VAT é um curso educativo de comunicação. Se você sofre com ansiedade forte ou acha que pode ter fobia social, procure um psicólogo com registro ou um psiquiatra.</p></details>
+    </div>
+  </section>
 
-  <h2>Quem dá as aulas</h2>
-  <div class="cartao"><p><b>Julio César</b>Acadêmico de psicologia e criador do Laboratório Social, um grupo de treino de conversa ao vivo. Mais de 300 alunos já passaram pelo Laboratório.</p></div>
-
-  <div class="preco" id="preco">
-    <p class="de">VAT: Vencendo a Timidez · 55 aulas</p>
-    <p class="valor">R$ 197</p>
-    <p class="parc">ou 12x de R$ 20,37 no cartão</p>
-    <a class="bt comprar" href="#">Quero o VAT por R$ 197</a>
-    <div class="garantia"><div class="selo7">7<small>DIAS</small></div><p><b>Garantia de 7 dias.</b> Assista à primeira semana. Se não servir para você, peça o dinheiro de volta pela Kiwify em até 7 dias. Não precisa explicar o motivo.</p></div>
+  <div class="faixa fim">
+    <a class="bt comprar" href="https://pay.kiwify.com.br/XkyEJIU">Quero o VAT por R$ 197</a>
+    <p class="ponte2">Ainda não sabe se é para você? <a href="../base/" id="base">Comece pela BASE, que é grátis</a>.</p>
   </div>
-
-  <h2>Perguntas</h2>
-  <div class="faq">
-    <details><summary>Vou ter que aparecer ou falar com alguém no curso?</summary><p>Não. As aulas são gravadas e você assiste sozinho. Os desafios você faz no seu dia a dia, quando estiver pronto.</p></details>
-    <details><summary>Sou introvertido. Vou ter que virar outra pessoa?</summary><p>Não. Tem uma aula só sobre introversão e extroversão. A ideia é você conseguir falar quando quiser, do seu jeito.</p></details>
-    <details><summary>Quanto tempo preciso por dia?</summary><p>As aulas são separadas por tema, então dá para assistir uma por dia. Os desafios cabem em situações que você já vive: um bom dia, uma fila, uma conversa no trabalho.</p></details>
-    <details><summary>Quais as formas de pagamento?</summary><p>Cartão em até 12x, Pix ou boleto, tudo pela Kiwify. No Pix o acesso sai na hora; no boleto, quando ele compensar.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria Kiwify, sem precisar explicar o motivo.</p></details>
-    <details><summary>Qual a diferença entre o VAT e o Laboratório Social?</summary><p>O VAT é gravado: você estuda sozinho, no seu ritmo. O Laboratório Social é um grupo com aula ao vivo toda semana, dinâmicas e desafios com outras pessoas.</p></details>
-    <details><summary>Isso é terapia?</summary><p>Não. O VAT é um curso educativo de comunicação. Se você sofre com ansiedade forte ou acha que pode ter fobia social, procure um psicólogo com registro ou um psiquiatra.</p></details>
-  </div>
-
-  <a class="bt comprar" href="#" style="margin-top:26px">Quero o VAT por R$ 197</a>
-  <p class="ponte">Ainda não sabe se é para você? <a href="../base/" id="base">Comece pela BASE, que é grátis</a>.</p>
-
-  <footer>Julio César · Inteligência Social<br>Este curso é educativo e não substitui acompanhamento psicológico.</footer>
 </main>
+
+<div class="barra" id="barra" aria-hidden="true"><span><b>VAT · R$ 197</b>ou 12x de R$ 20,37</span><a class="comprar" href="https://pay.kiwify.com.br/XkyEJIU" tabindex="-1">Quero o VAT</a></div>
+
+<footer>Julio César · Inteligência Social<br>Este curso é educativo e não substitui acompanhamento psicológico.</footer>
+
 <script>
 (function () {
-  const link = JC.VAT_CHECKOUT + (JC.VAT_CHECKOUT.includes('?') ? '&' : '?') + JC.utm('pagina-vat');
-  document.querySelectorAll('a.comprar').forEach((a) => { if (a.getAttribute('href') === '#') a.href = link; });
-  if (JC.origem) document.getElementById('base').href = '../base/?s=' + JC.origem;
+  // links de compra com a origem (UTM) e a BASE com a rede guardada
+  if (window.JC) {
+    const link = JC.VAT_CHECKOUT + (JC.VAT_CHECKOUT.includes('?') ? '&' : '?') + JC.utm('pagina-vat');
+    document.querySelectorAll('a.comprar').forEach((a) => { a.href = link; });
+    if (JC.origem) document.getElementById('base').href = '../base/?s=' + JC.origem;
+  }
+
+  const raiz = document.documentElement;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.dores li').forEach((li) => li.classList.add('aceso')); return; }
+  document.body.classList.add('js');
+
+  // entradas e escada
+  const vistos = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains('escada') ? 'subiu' : 'visto'); vistos.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.surge, .escada').forEach((el) => vistos.observe(el));
+
+  // o refletor acende cada dor quando ela passa pelo meio da tela (e ela fica acesa)
+  const dores = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('aceso'); dores.unobserve(e.target); }
+  }), { rootMargin: '-38% 0px -38% 0px' });
+  document.querySelectorAll('.dores li').forEach((li) => (calmo.matches ? li.classList.add('aceso') : dores.observe(li)));
+
+  // barra de compra: aparece depois da abertura, some perto do preço e do fim
+  const barra = document.getElementById('barra');
+  let passouAbertura = false, precoNaTela = false, fimNaTela = false;
+  const atualizaBarra = () => barra.classList.toggle('mostra', passouAbertura && !precoNaTela && !fimNaTela);
+  new IntersectionObserver(([e]) => { passouAbertura = !e.isIntersecting && e.boundingClientRect.top < 0; atualizaBarra(); }).observe(document.querySelector('.abertura .bt'));
+  new IntersectionObserver(([e]) => { precoNaTela = e.isIntersecting; atualizaBarra(); }).observe(document.getElementById('preco'));
+  new IntersectionObserver(([e]) => { fimNaTela = e.isIntersecting; atualizaBarra(); }).observe(document.querySelector('.fim'));
+
+  // refletor: desce e atravessa o palco conforme a rolagem (uma leitura por quadro, só transform)
+  const ref = document.querySelector('.refletor');
+  let pedido = 0;
+  const move = () => {
+    pedido = 0;
+    const max = Math.max(1, raiz.scrollHeight - innerHeight);
+    const t = Math.min(1, scrollY / max);
+    const x = -Math.sin(t * Math.PI) * 38;          // vai para a esquerda e volta
+    const y = t * 62;                                // desce até o preço
+    ref.style.setProperty('--rx', x.toFixed(2) + 'vw');
+    ref.style.setProperty('--ry', y.toFixed(2) + 'vh');
+  };
+  const pede = () => { if (!pedido) pedido = requestAnimationFrame(move); };
+  const liga = () => {
+    removeEventListener('scroll', pede); removeEventListener('resize', pede);
+    if (calmo.matches) { ref.style.removeProperty('--rx'); ref.style.removeProperty('--ry'); return; }
+    addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); move();
+  };
+  calmo.addEventListener ? calmo.addEventListener('change', liga) : calmo.addListener(liga);
+  liga();
 })();
 </script>
 </body>
