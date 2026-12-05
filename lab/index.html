@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAB: Laboratório Social 3.0 · Julio César</title>
+<meta name="description" content="Treino de conversa ao vivo e em grupo com Julio César. Aula ao vivo toda semana, dinâmicas, desafio semanal e mais de 150 aulas gravadas. R$ 700 por ano.">
+<meta name="theme-color" content="#180D22">
+<meta property="og:title" content="LAB: Laboratório Social 3.0">
+<meta property="og:description" content="Pare de travar nas conversas do dia a dia e comece a ser ouvido. Treino de conversa ao vivo e em grupo.">
+<link rel="icon" href="../assets/logo-ls.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@300&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="../assets/config.js"></script>
+<style>
+:root{
+  --preto:#09090C; --escuro:#180D22; --roxo:#69249A; --roxo2:#5B1E88; --lilas:#cbb8de; --texto:#d9cfe6; --apagado:#6e5f82; --vermelho:#E61E28;
+  --titulo:"Barlow Condensed","Arial Narrow",sans-serif; --leve:"Barlow",system-ui,sans-serif; --corpo:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{background:var(--preto);scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:var(--corpo);font-size:17px;line-height:1.55;overflow-x:hidden;
+  background:radial-gradient(ellipse 1000px 520px at 50% -80px,rgba(105,36,154,.95),rgba(105,36,154,0) 70%) no-repeat,linear-gradient(180deg,var(--roxo2) 0,var(--escuro) 700px,var(--preto) 1500px) no-repeat var(--preto)}
+img{max-width:100%;height:auto;display:block}
+a{color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.faixa{max-width:780px;margin:0 auto;padding:0 22px}
+section.faixa{padding-top:92px}
+.selo{font-family:var(--leve);font-weight:300;letter-spacing:.14em;font-size:15px;color:#fff;display:inline-flex;align-items:center;gap:10px;text-transform:uppercase}
+.selo .ch{font-size:1.25em;color:var(--lilas)}
+.ponto{width:9px;height:9px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 0 0 rgba(230,30,40,.6);animation:pulso 1.8s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(230,30,40,.55)}80%,100%{box-shadow:0 0 0 12px rgba(230,30,40,0)}}
+.rotulo{font-family:var(--leve);font-weight:300;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--lilas)}
+h2{font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:clamp(36px,8.6vw,62px);line-height:.98;margin:8px 0 26px;text-wrap:balance}
+h2 mark,h1 mark{background:var(--roxo);color:#fff;padding:0 .16em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---------- abertura ---------- */
+.abertura{padding-top:26px;padding-bottom:10px}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.topo .marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;line-height:1.15}
+.topo .marca img{height:40px;width:auto}
+h1{font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:clamp(42px,11.2vw,84px);line-height:.95;margin:0 0 18px;text-wrap:balance}
+.sub{color:var(--texto);font-size:18px;max-width:600px;margin:0 0 26px}
+.tela{position:relative;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(203,184,222,.25);box-shadow:0 30px 80px -24px rgba(105,36,154,.85);margin:0 0 24px}
+.tela .vid{position:relative;padding-top:56.25%}
+.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tela .foto{display:grid;grid-template-columns:1fr;aspect-ratio:16/9;background:linear-gradient(120deg,var(--roxo2),var(--escuro))}
+.tela .foto img{position:absolute;right:0;bottom:0;height:100%;width:auto;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.tela .foto .leg{position:relative;align-self:end;padding:20px;max-width:62%}
+.tela .foto .leg b{display:block;font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:clamp(22px,5.6vw,36px);line-height:1}
+.tela .foto .leg span{font-size:14px;color:var(--texto)}
+.tela .ao-vivo{position:absolute;top:14px;left:14px;z-index:2;background:rgba(9,9,12,.6);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bts{display:grid;gap:12px;max-width:460px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;background:var(--roxo);border-radius:16px;padding:19px 24px;font-weight:800;font-size:18px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 14px 40px -8px rgba(105,36,154,.95);transition:transform .15s ease,box-shadow .15s ease}
+.bt::after{content:"→";font-weight:500;transition:transform .15s ease}
+.bt:hover{transform:translateY(-2px)}
+.bt:hover::after{transform:translateX(4px)}
+.bt.sec{background:transparent;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;font-weight:700;font-size:16px;padding:15px 22px}
+.mini{font-size:14px;color:var(--texto);margin:12px 0 0}
+.mini b{color:#fff}
+
+/* ---------- dor ---------- */
+.cenas{display:grid;gap:12px;counter-reset:c;list-style:none;padding:0;margin:0}
+.cenas li{counter-increment:c;position:relative;padding:20px 20px 20px 70px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid rgba(203,184,222,.16);font-size:18.5px;font-weight:500;line-height:1.4}
+.cenas li::before{content:"0" counter(c);position:absolute;left:20px;top:16px;font-family:var(--titulo);font-weight:800;font-size:30px;color:var(--roxo)}
+
+/* ---------- virada ---------- */
+.virada{font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:clamp(30px,7.4vw,52px);line-height:1.02;margin:0}
+.virada .c{color:var(--apagado)}
+.virada-txt{color:var(--texto);font-size:18px;margin:20px 0 0;max-width:620px}
+
+/* ---------- o ciclo da semana (momento principal) ---------- */
+.ciclo{display:grid;grid-template-columns:1fr;gap:10px;position:relative}
+.anel-pino{position:sticky;top:0;z-index:3;padding:10px 0 12px;pointer-events:none;background:linear-gradient(180deg,var(--preto) 70%,rgba(9,9,12,0))}
+.anel{display:none}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.segs span{height:6px;border-radius:6px;background:rgba(203,184,222,.18);transition:background-color .3s ease}
+.segs span.on{background:linear-gradient(90deg,#cbb8de,var(--roxo))}
+.segs-leg{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilas);margin-top:6px}
+.anel{width:150px;height:150px;position:relative;border-radius:50%;background:radial-gradient(circle,rgba(24,13,34,.92) 58%,rgba(24,13,34,0) 72%)}
+.anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel circle{fill:none;stroke-width:9}
+.anel .trilho{stroke:rgba(203,184,222,.16)}
+.anel .prog{stroke:url(#gr);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--falta,1);transition:stroke-dashoffset .12s linear}
+.anel .meio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.anel .meio b{font-family:var(--titulo);font-weight:800;font-size:40px;line-height:1}
+.anel .meio span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lilas)}
+.etapas{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.etapa{padding:24px 22px;border-radius:var(--r);background:rgba(255,255,255,.035);border:1px solid rgba(203,184,222,.14);transition:color .45s ease,background-color .45s ease,border-color .45s ease}
+.etapa .n{font-family:var(--leve);font-weight:300;font-size:13px;letter-spacing:.25em;text-transform:uppercase}
+.etapa h3{font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:30px;line-height:1;margin:6px 0 8px}
+.etapa p{margin:0;font-size:16.5px;color:var(--texto)}
+.js .etapa:not(.on){color:var(--apagado)}
+.js .etapa:not(.on) p{color:var(--apagado)}
+.etapa.on{color:#fff;background:rgba(105,36,154,.22);border-color:rgba(203,184,222,.45)}
+.etapa.on p{color:var(--texto)}
+.ciclo-fim{color:var(--texto);text-align:center;margin:18px 0 0;font-size:17px}
+
+/* ---------- acervo ---------- */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px}
+.numeros div{text-align:center;padding:16px 8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(203,184,222,.14)}
+.numeros b{display:block;font-family:var(--titulo);font-weight:800;font-size:40px;line-height:1}
+.numeros span{font-size:13px;color:var(--texto)}
+.fases{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.fase{position:relative;padding:22px 22px 22px 24px;border-radius:var(--r);background:linear-gradient(135deg,rgba(105,36,154,.22),rgba(255,255,255,.02) 60%);border:1px solid rgba(203,184,222,.2);overflow:hidden}
+.fase .n{font-family:var(--leve);font-weight:300;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--lilas)}
+.fase h3{font-family:var(--titulo);font-weight:800;text-transform:uppercase;font-size:30px;line-height:1;margin:6px 0 8px}
+.fase p{margin:0;color:var(--texto);font-size:16px}
+.fase .grande{position:absolute;right:-6px;top:-18px;font-family:var(--titulo);font-weight:800;font-size:120px;line-height:1;color:rgba(203,184,222,.07);pointer-events:none}
+.capas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+.capas figure{margin:0}
+.capas img{border-radius:12px;border:1px solid rgba(203,184,222,.2);aspect-ratio:2/3;object-fit:cover;width:100%}
+.capas figcaption{font-size:12.5px;color:var(--texto);text-align:center;margin-top:6px;line-height:1.3}
+.extras{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.extras li{display:flex;gap:12px;align-items:flex-start;color:var(--texto)}
+.extras li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--roxo);box-shadow:0 0 12px var(--roxo)}
+
+/* ---------- primeira semana ---------- */
+.semana{list-style:none;padding:0;margin:0;position:relative;display:grid;gap:22px}
+.semana::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--roxo),rgba(105,36,154,.1))}
+.semana li{position:relative;padding-left:58px;color:var(--texto)}
+.semana li b{display:block;color:#fff;font-size:18px;margin-bottom:2px}
+.semana li::before{content:attr(data-d);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--escuro);border:2px solid var(--roxo);display:flex;align-items:center;justify-content:center;font-family:var(--titulo);font-weight:800;font-size:15px;color:#fff}
+
+/* ---------- professor ---------- */
+.prof{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;padding:22px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(203,184,222,.18)}
+.prof img{width:110px;height:130px;object-fit:cover;border-radius:16px}
+.prof b{display:block;font-size:20px}
+.prof p{margin:4px 0 0;color:var(--texto);font-size:16px}
+.prof .alunos{font-family:var(--titulo);font-weight:800;font-size:38px;line-height:1;color:#fff;margin-top:10px}
+.prof .alunos small{font-family:var(--corpo);font-weight:500;font-size:14px;color:var(--lilas);letter-spacing:0;margin-left:6px}
+
+/* ---------- oferta ---------- */
+.oferta{margin-top:96px;padding:38px 24px 28px;border-radius:28px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% -20%,rgba(105,36,154,.85),rgba(24,13,34,.96) 62%),var(--escuro);border:1px solid rgba(203,184,222,.35);box-shadow:0 30px 90px -30px rgba(105,36,154,.9)}
+.oferta .de{margin:0;font-size:15px;color:var(--lilas)}
+.oferta .valor{font-family:var(--titulo);font-weight:800;font-size:clamp(78px,23vw,120px);line-height:1;margin:10px 0 0}
+.oferta .valor small{font-size:.36em;vertical-align:1em;margin-right:6px}
+.oferta .valor i{font-style:normal;font-size:.28em;color:var(--lilas);margin-left:6px}
+.oferta .parc{color:var(--texto);margin:4px 0 6px}
+.oferta .mes{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:14px;margin:0 0 22px}
+.oferta .bt{width:100%;white-space:nowrap}
+.agora{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14.5px;color:var(--texto);margin:16px 0 0}
+.garantia{display:flex;gap:16px;align-items:center;text-align:left;margin-top:20px;padding:18px;border-radius:var(--r);background:rgba(9,9,12,.55);border:1px solid rgba(255,255,255,.12)}
+.selo7{flex:none;width:72px;height:72px;border-radius:50%;border:2px dashed var(--lilas);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.selo7 b{font-family:var(--titulo);font-weight:800;font-size:32px}
+.selo7 small{font-size:9px;letter-spacing:.2em}
+.garantia p{margin:0;color:var(--texto);font-size:15.5px}
+.garantia p b{color:#fff}
+
+/* ---------- mentoria ---------- */
+.mentoria{display:grid;gap:16px;padding:26px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
+.mentoria p{margin:0;color:var(--texto)}
+.mentoria .preco-m{font-family:var(--titulo);font-weight:800;font-size:34px;line-height:1;color:#fff}
+.mentoria .preco-m small{font-family:var(--corpo);font-weight:500;font-size:15px;color:var(--lilas);margin-left:8px}
+.mentoria .bt{justify-self:start}
+
+/* ---------- perguntas ---------- */
+.faq details{border-bottom:1px solid rgba(203,184,222,.2)}
+.faq details:first-child{border-top:1px solid rgba(203,184,222,.2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 2px;font-weight:700;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--lilas);color:var(--lilas);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 2px 20px;color:var(--texto)}
+
+.fim{text-align:center;padding:92px 0 30px}
+.fim h2{margin-bottom:28px}
+.fim .bts{margin:0 auto}
+footer{text-align:center;color:var(--apagado);font-size:13px;padding:30px 22px calc(110px + env(safe-area-inset-bottom))}
+
+.js .surge{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .surge.visto{opacity:1;transform:none}
+
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 10px 10px 18px;border-radius:999px;background:rgba(24,13,34,.9);border:1px solid rgba(203,184,222,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .35s ease}
+.barra.mostra{transform:none}
+.barra span{font-size:13.5px;color:var(--texto);line-height:1.2}
+.barra span b{display:block;color:#fff;font-size:16px}
+.barra a{flex:none;text-decoration:none;color:#fff;background:var(--roxo);border-radius:999px;padding:13px 18px;font-weight:800;font-size:15px}
+
+@media (min-width:820px){
+  body{font-size:18px}
+  section.faixa{padding-top:120px}
+  .bts{grid-template-columns:1.3fr 1fr;max-width:none}
+  .ciclo{grid-template-columns:220px 1fr;gap:34px;align-items:start}
+  .anel-pino{top:120px;padding:0;background:none;display:flex;justify-content:center}
+  .anel{display:block;width:220px;height:220px}
+  .segs,.segs-leg{display:none}
+  .anel .meio b{font-size:56px}
+  .fases{grid-template-columns:1fr 1fr}
+  .barra{display:none}
+  footer{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ponto{animation:none}
+  .js .surge{opacity:1;transform:none}
+  .etapa,.bt,.bt::after,.barra,.anel .prog{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="faixa abertura">
+    <div class="topo">
+      <div class="marca"><img src="../assets/logo-ls.svg" alt="" width="40" height="49"><span>Julio César<br><span class="selo" style="font-size:12px"><span class="ch">[</span> LAB <span class="ch">]</span></span></span></div>
+      <span class="selo" style="font-size:12px">ao vivo <i class="ponto" aria-hidden="true"></i></span>
+    </div>
+    <div class="rotulo">Laboratório Social 3.0</div>
+    <h1>Pare de travar nas conversas do dia a dia e <mark>comece a ser ouvido</mark></h1>
+    <p class="sub">Treino de conversa ao vivo e em grupo com Julio César, acadêmico de psicologia. Mais de 300 alunos já passaram pelo Laboratório.</p>
+
+    <div class="tela" id="tela">
+      <div class="foto">
+        <img src="img/capa-ao-vivo.webp" alt="Julio César" width="320" height="480">
+        <div class="leg"><b>Conversa se aprende conversando</b><span>Aula ao vivo toda semana, dinâmicas em grupo e um desafio por semana.</span></div>
+      </div>
+    </div>
+
+    <div class="bts">
+      <a class="bt comprar" href="#preco">Quero entrar no LAB</a>
+      <a class="bt sec" href="../base/" data-base>Assistir à BASE grátis</a>
+    </div>
+    <p class="mini"><b>R$ 700 por ano</b> ou 12x de R$ 72,40 · 7 dias de garantia</p>
+  </header>
+
+  <section class="faixa">
+    <div class="rotulo surge">Você conhece essa cena</div>
+    <h2 class="surge">Você sabe o que quer dizer. <mark>Na hora, trava.</mark></h2>
+    <ol class="cenas">
+      <li class="surge">Todo mundo olha para você, e dá branco.</li>
+      <li class="surge">A conversa morre depois do "tudo bem?".</li>
+      <li class="surge">Na reunião, o colega que sabe menos é quem é ouvido.</li>
+    </ol>
+  </section>
+
+  <section class="faixa">
+    <p class="virada surge">Ninguém aprende a nadar <span class="c">lendo sobre natação.</span></p>
+    <p class="virada-txt surge">Vídeo e livro ajudam a entender o que acontece quando você trava. Mas ficar à vontade numa conversa se aprende conversando. O LAB é o lugar para errar à vontade antes da conversa que importa.</p>
+  </section>
+
+  <section class="faixa" id="ciclo">
+    <div class="rotulo surge">Como o LAB funciona</div>
+    <h2 class="surge">O ciclo da semana</h2>
+    <div class="ciclo">
+      <div class="anel-pino" aria-hidden="true">
+        <div class="segs"><span></span><span></span><span></span><span></span></div>
+        <div class="segs-leg"><span>Etapa <b id="passo-m">1</b> de 4</span><span>o ciclo da semana</span></div>
+        <div class="anel">
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbb8de"/><stop offset="1" stop-color="#69249A"/></linearGradient></defs>
+            <circle class="trilho" cx="60" cy="60" r="52"/><circle class="prog" cx="60" cy="60" r="52" pathLength="1"/></svg>
+          <div class="meio"><b id="passo">1</b><span>de 4</span></div>
+        </div>
+      </div>
+      <ol class="etapas">
+        <li class="etapa"><span class="n">Etapa 1</span><h3>Aula ao vivo</h3><p>Toda semana, comigo. A gente estuda um tema da conversa do dia a dia e você tira as suas dúvidas na hora.</p></li>
+        <li class="etapa"><span class="n">Etapa 2</span><h3>Dinâmica em grupo</h3><p>A turma ensaia a conversa de verdade: puxar assunto, responder provocação, discordar sem brigar.</p></li>
+        <li class="etapa"><span class="n">Etapa 3</span><h3>Desafio na vida real</h3><p>Um desafio por semana para fazer fora da tela, numa conversa da sua vida.</p></li>
+        <li class="etapa"><span class="n">Etapa 4</span><h3>Conta no grupo</h3><p>Você conta como foi, ouve como foi com os outros e chega mais preparado na próxima aula.</p></li>
+      </ol>
+    </div>
+    <p class="ciclo-fim surge">E na segunda a semana recomeça, com um tema e um desafio novos.</p>
+  </section>
+
+  <section class="faixa" id="acervo">
+    <div class="rotulo surge">Além das aulas ao vivo</div>
+    <h2 class="surge">O acervo do Laboratório</h2>
+    <div class="numeros surge"><div><b>150+</b><span>aulas gravadas</span></div><div><b>4</b><span>fases</span></div><div><b>20</b><span>Lives Sagradas</span></div></div>
+    <ol class="fases">
+      <li class="fase surge"><span class="grande" aria-hidden="true">1</span><span class="n">Fase 1</span><h3>Vencendo a Timidez</h3><p>O medo do julgamento, os motivos que te travam, 5 desafios práticos em ordem e o Guia do Assunto Infinito, para não ficar mais sem ter o que falar.</p></li>
+      <li class="fase surge"><span class="grande" aria-hidden="true">2</span><span class="n">Fase 2</span><h3>Vantagem Desleal</h3><p>Comunicação aplicada: networking, entrevista de emprego, vendas, apresentações e palestras, e como chegar numa roda nova.</p></li>
+      <li class="fase surge"><span class="grande" aria-hidden="true">3</span><span class="n">Fase 3</span><h3>Consolidação de Identidade</h3><p>Autoconfiança, autenticidade e como resolver os conflitos internos que fazem você se sabotar.</p></li>
+      <li class="fase surge"><span class="grande" aria-hidden="true">4</span><span class="n">Fase 4</span><h3>Modo Trapaça</h3><p>Os detalhes avançados: o poder do contexto e a arte da insinuação.</p></li>
+    </ol>
+    <div class="capas surge">
+      <figure><img src="img/capa-ao-vivo.webp" alt="Capa das aulas ao vivo do LAB" width="320" height="480" loading="lazy"><figcaption>Gravações das aulas ao vivo</figcaption></figure>
+      <figure><img src="img/capa-lives.webp" alt="Capa das Lives Sagradas" width="320" height="480" loading="lazy"><figcaption>Todas as Lives Sagradas</figcaption></figure>
+      <figure><img src="img/capa-lab-20.webp" alt="Capa das aulas do LAB 2.0" width="320" height="480" loading="lazy"><figcaption>Aulas do LAB 2.0</figcaption></figure>
+    </div>
+    <ul class="extras surge">
+      <li>Treinamento bônus completo de carisma e linguagem corporal.</li>
+      <li>Material de apoio em todas as aulas.</li>
+      <li>Acompanhamento comigo pelo WhatsApp.</li>
+    </ul>
+  </section>
+
+  <section class="faixa">
+    <div class="rotulo surge">Sem pressão</div>
+    <h2 class="surge">Sua primeira semana no LAB</h2>
+    <ol class="semana">
+      <li class="surge" data-d="1"><b>Você entra</b>O acesso chega no seu e-mail, e você começa pela Fase 1 no seu ritmo.</li>
+      <li class="surge" data-d="2"><b>Assiste à aula ao vivo</b>Na primeira aula você só assiste. Fala quando quiser.</li>
+      <li class="surge" data-d="3"><b>Faz o primeiro desafio</b>Pequeno, numa conversa que você já ia ter. Por exemplo: uma pergunta a mais depois do "tudo bem?".</li>
+      <li class="surge" data-d="4"><b>Conta como foi</b>No grupo, do jeito que quiser. É aí que a semana seguinte começa.</li>
+    </ol>
+  </section>
+
+  <section class="faixa">
+    <div class="rotulo surge">Quem conduz</div>
+    <h2 class="surge">Quem dá as aulas</h2>
+    <div class="prof surge">
+      <img src="img/julio.webp" alt="Julio César" width="200" height="260">
+      <div><b>Julio César</b><p>Acadêmico de psicologia e criador do Laboratório Social.</p><div class="alunos">+300 <small>alunos já passaram pelo Laboratório</small></div></div>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <div class="oferta surge" id="preco">
+      <span class="selo"><span class="ch">[</span> LAB <span class="ch">]</span> Laboratório Social 3.0</span>
+      <p class="valor"><small>R$</small>700<i>/ano</i></p>
+      <p class="parc">ou 12x de R$ 72,40 no cartão</p>
+      <span class="mes">Menos de R$ 60 por mês, por um ano de aula ao vivo toda semana</span>
+      <a class="bt comprar" href="https://pay.kiwify.com.br/nu1ls7i">Quero entrar no LAB</a>
+      <p class="agora"><i class="ponto" aria-hidden="true"></i>O desafio da semana começa na segunda. Entre até domingo e comece com a turma.</p>
+      <div class="garantia"><div class="selo7" aria-hidden="true"><b>7</b><small>DIAS</small></div><p><b>Entre, assista e decida em 7 dias.</b> Comprou e viu que não é para você? Você tem 7 dias para pedir o reembolso pela Kiwify.</p></div>
+    </div>
+  </div>
+
+  <section class="faixa" id="mentoria">
+    <div class="rotulo surge">Atendimento individual</div>
+    <h2 class="surge">Tem um caso só seu?</h2>
+    <div class="mentoria surge">
+      <p>Uma reunião difícil, uma conversa em casa, uma apresentação que importa. Na mentoria, a gente trabalha o seu caso a sós.</p>
+      <div class="preco-m">R$ 1.000 <small>4 encontros individuais</small></div>
+      <a class="bt sec" id="zap-mentoria" href="#">Quero saber da mentoria</a>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="rotulo surge">Dúvidas</div>
+    <h2 class="surge">Perguntas</h2>
+    <div class="faq">
+      <details><summary>Preciso abrir a câmera ou falar logo de cara?</summary><p>Não. Na primeira aula você só assiste. Fala quando quiser, no seu tempo.</p></details>
+      <details><summary>Quando são as aulas ao vivo?</summary><p>Toda semana. As aulas ficam gravadas na área de membros, então, se perder uma, você assiste depois.</p></details>
+      <details><summary>Posso entrar em qualquer época do ano?</summary><p>Pode. O LAB é uma comunidade aberta: você entra quando quiser e tem um ano de acesso a partir da compra.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>É uma assinatura anual de R$ 700 pela Kiwify, em até 12x de R$ 72,40 no cartão, ou no Pix e no boleto. O acesso chega no seu e-mail depois da confirmação.</p></details>
+      <details><summary>Sou introvertido. Vou ter que virar outra pessoa?</summary><p>Não. Introvertido continua introvertido. O que a gente treina é a trava, para você conseguir falar quando quiser falar.</p></details>
+      <details><summary>Qual a diferença entre o LAB e o VAT?</summary><p>O VAT é um curso gravado para estudar sozinho. O LAB tem aula ao vivo toda semana, dinâmicas em grupo, desafios semanais e um acervo com mais de 150 aulas. A Fase 1 do acervo se chama Vencendo a Timidez.</p></details>
+      <details><summary>O Julio é psicólogo?</summary><p>Não. Sou acadêmico de psicologia. O LAB é treino de conversa, e não atendimento psicológico.</p></details>
+      <details><summary>E se eu sofro com ansiedade?</summary><p>Se a ansiedade atrapalha a sua vida, procure um psicólogo com registro no CRP ou um psiquiatra. O LAB pode andar junto, mas não substitui esse cuidado.</p></details>
+    </div>
+  </section>
+
+  <div class="faixa fim">
+    <h2 class="surge">A próxima conversa em que você vai travar já está marcada. <mark>Chegue nela treinado.</mark></h2>
+    <div class="bts">
+      <a class="bt comprar" href="https://pay.kiwify.com.br/nu1ls7i">Quero entrar no LAB</a>
+      <a class="bt sec" href="../base/" data-base>Assistir à BASE grátis</a>
+    </div>
+  </div>
+</main>
+
+<div class="barra" id="barra" aria-hidden="true"><span><b>LAB · R$ 700/ano</b>ou 12x de R$ 72,40</span><a class="comprar" href="https://pay.kiwify.com.br/nu1ls7i" tabindex="-1">Quero entrar</a></div>
+
+<footer>Julio César · Inteligência Social<br>O Laboratório Social é treino de comunicação e não substitui acompanhamento psicológico.</footer>
+
+<script>
+(function () {
+  // links: checkout com origem (UTM), BASE com a rede guardada, mentoria no WhatsApp
+  if (window.JC) {
+    const ck = JC.LAB_CHECKOUT || 'https://pay.kiwify.com.br/nu1ls7i';
+    const link = ck + (ck.includes('?') ? '&' : '?') + JC.utm('pagina-lab');
+    document.querySelectorAll('a.comprar').forEach((a) => { if (a.getAttribute('href') !== '#preco') a.href = link; });
+    const q = JC.origem ? '?s=' + JC.origem : '';
+    document.querySelectorAll('[data-base]').forEach((a) => { a.href = '../base/' + q; });
+    document.getElementById('zap-mentoria').href = JC.zap('Oi, Julio! Quero saber da mentoria individual.');
+    // VSL: quando houver o ID do vídeo, ele entra no lugar da foto
+    if (JC.LAB_VSL_YOUTUBE_ID) {
+      const t = document.getElementById('tela');
+      t.innerHTML = '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(JC.LAB_VSL_YOUTUBE_ID) + '?rel=0&modestbranding=1" title="Vídeo do Julio sobre o LAB" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    }
+  } else {
+    document.getElementById('zap-mentoria').href = 'https://wa.me/5546988254900';
+  }
+
+  const etapas = [...document.querySelectorAll('.etapa')];
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window)) { etapas.forEach((e) => e.classList.add('on')); return; }
+  document.body.classList.add('js');
+
+  const vistos = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visto'); vistos.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.surge').forEach((el) => vistos.observe(el));
+
+  // o ciclo da semana: o anel se completa conforme a rolagem passa pelas 4 etapas
+  const anel = document.querySelector('.anel .prog'), passo = document.getElementById('passo'), passoM = document.getElementById('passo-m'), lista = document.querySelector('.etapas');
+  const segs = [...document.querySelectorAll('.segs span')];
+  let pedido = 0;
+  const desenha = () => {
+    pedido = 0;
+    const r = lista.getBoundingClientRect(), meio = innerHeight * 0.55;
+    const t = Math.min(1, Math.max(0, (meio - r.top) / r.height));
+    anel.style.setProperty('--falta', (1 - t).toFixed(3));
+    let atual = 0;
+    etapas.forEach((e, i) => { const on = e.getBoundingClientRect().top < meio; e.classList.toggle('on', on); if (on) atual = i + 1; });
+    passo.textContent = passoM.textContent = Math.max(1, atual);
+    segs.forEach((g, i) => g.classList.toggle('on', i < atual));
+  };
+  const pede = () => { if (!pedido) pedido = requestAnimationFrame(desenha); };
+  const liga = () => {
+    removeEventListener('scroll', pede); removeEventListener('resize', pede);
+    if (calmo.matches) { etapas.forEach((e) => e.classList.add('on')); anel.style.setProperty('--falta', '0'); passo.textContent = passoM.textContent = '4'; segs.forEach((g) => g.classList.add('on')); return; }
+    addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); desenha();
+  };
+  calmo.addEventListener ? calmo.addEventListener('change', liga) : calmo.addListener(liga);
+  liga();
+
+  // barra de compra no celular
+  const barra = document.getElementById('barra');
+  let passou = false, preco = false, fim = false;
+  const atualiza = () => barra.classList.toggle('mostra', passou && !preco && !fim);
+  new IntersectionObserver(([e]) => { passou = !e.isIntersecting && e.boundingClientRect.top < 0; atualiza(); }).observe(document.querySelector('.abertura .bts'));
+  new IntersectionObserver(([e]) => { preco = e.isIntersecting; atualiza(); }).observe(document.getElementById('preco'));
+  new IntersectionObserver(([e]) => { fim = e.isIntersecting; atualiza(); }).observe(document.querySelector('.fim'));
+})();
+</script>
+</body>
+</html>

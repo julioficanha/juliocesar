@@ -6,7 +6,10 @@ window.JC = {
   // ID do vídeo da aula 1 no YouTube (não listado). Ex.: para youtu.be/abc123XYZ, coloque 'abc123XYZ'.
   AULA1_YOUTUBE_ID: '',
   VAT_CHECKOUT: 'https://pay.kiwify.com.br/XkyEJIU',
-  LAB_PAGINA: '' // quando a página do LAB existir: 'lab/'
+  LAB_PAGINA: 'lab/',
+  LAB_CHECKOUT: 'https://pay.kiwify.com.br/nu1ls7i', // Social Lab - Comunidade, R$ 700/ano
+  // ID do vídeo da VSL do LAB no YouTube (não listado). Vazio: a página mostra a foto no lugar do vídeo.
+  LAB_VSL_YOUTUBE_ID: ''
 };
 // Origem do visitante: ?s=instagram|tiktok|youtube, guardada para as próximas páginas
 (function () {
