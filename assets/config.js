@@ -11,10 +11,10 @@ window.JC = {
   // ID do vídeo da VSL do LAB no YouTube (não listado). Vazio: a página mostra a foto no lugar do vídeo.
   LAB_VSL_YOUTUBE_ID: ''
 };
-// Origem do visitante: ?s=instagram|tiktok|youtube, guardada para as próximas páginas
+// Origem do visitante: ?s=instagram|tiktok|youtube|whatsapp, guardada para as próximas páginas
 (function () {
   const p = new URLSearchParams(location.search);
-  const nomes = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+  const nomes = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', whatsapp: 'WhatsApp' };
   let s = (p.get('s') || p.get('utm_source') || '').toLowerCase();
   if (nomes[s]) { try { sessionStorage.setItem('jc_origem', s); } catch (e) {} }
   else { try { s = sessionStorage.getItem('jc_origem') || ''; } catch (e) { s = ''; } }
