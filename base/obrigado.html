@@ -13,7 +13,8 @@
 <main class="wrap">
   <div class="topo"><img src="../assets/logo-ls.svg" alt="Laboratório Social"><span>Julio César<br><span class="selo">[ BASE ]<i></i></span></span></div>
   <h1 id="titulo">Pronto! <mark>Aula 1</mark> aqui embaixo.</h1>
-  <p class="sub">Assista agora: são 10 minutos. No fim tem o exercício do dia.</p>
+  <p class="sub">Assista agora: são 25 minutos. No fim tem o exercício do dia.</p>
+  <div class="aviso" id="aviso-aba" style="margin:0 0 16px;border-color:#f5c84c;color:#fff"><b>Atenção:</b> se você fechar esta aba, este vídeo some. Sem problema: esta aula e as próximas 2 vão estar liberadas para você numa plataforma fechada em até 24 horas.</div>
   <div id="aula"></div>
 
   <h2>O que acontece agora</h2>
@@ -28,7 +29,8 @@
   const n = new URLSearchParams(location.search).get('n');
   if (n) document.getElementById('titulo').innerHTML = 'Pronto, ' + n.replace(/[<>&"]/g, '') + '! <mark>Aula 1</mark> aqui embaixo.';
   const a = document.getElementById('aula');
-  if (JC.AULA1_YOUTUBE_ID) a.innerHTML = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(JC.AULA1_YOUTUBE_ID) + '?rel=0" title="Aula 1 da BASE" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  if (JC.AULA1_VIDEO) a.innerHTML = '<div class="video"><video src="' + JC.AULA1_VIDEO + '" controls playsinline preload="metadata" controlslist="nodownload" title="Aula 1 da BASE"></video></div>';
+  else if (JC.AULA1_YOUTUBE_ID) a.innerHTML = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(JC.AULA1_YOUTUBE_ID) + '?rel=0" title="Aula 1 da BASE" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
   else a.innerHTML = '<div class="aviso">A aula 1 está sendo finalizada. Ela chega junto com o acesso, no seu e-mail.</div>';
   document.getElementById('zap').href = JC.zap('Oi, Julio! Me cadastrei na BASE.');
 </script>

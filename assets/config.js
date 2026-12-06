@@ -5,6 +5,8 @@ window.JC = {
   PLANILHA_URL: 'https://script.google.com/macros/s/AKfycbyhc3Ni2Xu5mnT48RHbEUk0t2gwQ78wsbU27l7A_UwI8aGMprfvEHLxcF76DW-_YeYm/exec',
   // ID do vídeo da aula 1 no YouTube (não listado). Ex.: para youtu.be/abc123XYZ, coloque 'abc123XYZ'.
   AULA1_YOUTUBE_ID: '',
+  // Vídeo da aula 1 hospedado no próprio site (tem prioridade sobre o YouTube).
+  AULA1_VIDEO: 'aula-1.mp4' // fica em base/aula-1.mp4,
   VAT_CHECKOUT: 'https://pay.kiwify.com.br/XkyEJIU',
   LAB_PAGINA: 'lab/',
   LAB_CHECKOUT: 'https://pay.kiwify.com.br/nu1ls7i', // Social Lab - Comunidade, R$ 700/ano
